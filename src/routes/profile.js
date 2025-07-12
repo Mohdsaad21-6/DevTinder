@@ -23,13 +23,15 @@ profileRouter.patch("/profile/edit", userAuth, async (req, res) => {
       throw new Error("Invalid Edit Request");
     }
     const loggedInUser = req.user;
-    console.log(loggedInUser);
 
     Object.keys(req.body).forEach((key) => (loggedInUser[key] = req.body[key]));
     await loggedInUser.save();
     console.log(loggedInUser);
 
-    res.send("profile updated succesflly");
+       res.json({
+      message: `${loggedInUser.firstName}, your profile updated successfuly`,
+      data: loggedInUser,
+    });
   } catch(err) {
     res.status(400).send(err.message);
   }
