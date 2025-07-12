@@ -47,7 +47,6 @@ paymentRouter.post("/payment/create", userAuth, async (req, res) => {
     const savedPayment = await payment.save();
 
     res.json({ ...savedPayment.toJSON(), keyId: process.env.RAZORPAY_KEY_ID });
-    console.log(order);
   } catch (error) {
     console.log(error);
   }

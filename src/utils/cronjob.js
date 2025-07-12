@@ -25,8 +25,7 @@ cron.schedule(" 26 14 * * *", async () => {
     const listOfEmails = [
       ...new Set(pendingRequests.map((req) => req.toUserId.emailId)),
     ];
-
-    console.log(listOfEmails)
+    
 
     for (const email of listOfEmails) {
       //send email

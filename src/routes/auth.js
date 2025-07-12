@@ -12,7 +12,6 @@ authRouter.post("/signup", async (req, res) => {
       req.body;
 
     const passwordHash = await bcrypt.hash(password, 10);
-    console.log(passwordHash);
 
     const user = new User({
       firstName,
@@ -45,7 +44,8 @@ authRouter.post("/login", async (req, res) => {
     const { emailId, password } = req.body;
     const user = await User.findOne({ emailId: emailId });
     if (!user) {
-      throw new Error("Invalid credentials");
+      // throw new Error("Invalid Emails or Password");
+      return res.status(400).send("Invalid Email or Password");
     }
     const isPasswordValid = await user.validatePassword(password);
     if (isPasswordValid) {
@@ -57,7 +57,8 @@ authRouter.post("/login", async (req, res) => {
       });
       res.send(user);
     } else {
-      throw new Error("Invalid credentials");
+      // throw new Error("Invalid credentials");
+      return res.status(400).send("Invalid Email or Password");
     }
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);

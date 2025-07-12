@@ -66,7 +66,7 @@ const userSchema = new mongoose.Schema(
     photoUrl: {
       type: String,
       default:
-        "https://med.gov.bz/wp-content/uploads/2020/08/dummy-profile-pic.jpg",
+        "https://th.bing.com/th/id/R.7b43e7e20d33dd7c296b7c2646689f0e?rik=aLPovtVm1NfLrQ&riu=http%3a%2f%2fassets.stickpng.com%2fthumbs%2f585e4bcdcb11b227491c3396.png&ehk=u8uV1Dd4PVCHzWCJmq%2bA3UxpQ44LLHTloDmqlwjfkog%3d&risl=&pid=ImgRaw&r=0",
       validate(value) {
         if (!validator.isURL(value)) {
           throw new Error("invalid photo url");
@@ -83,6 +83,19 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+//why we use function here instead of arrow function?
+//because we want to use this keyword to refer to the user document
+
+
+//helper methods 
+// to generate JWT token and validate password for the  user
+
+//schema level methods
+//we can use arrow function but we can't use this keyword in arrow function
+//so we use normal function here
+
+
 
 userSchema.methods.getJWT = async function () {
   const user = this;
