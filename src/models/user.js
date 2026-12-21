@@ -6,7 +6,7 @@ const bcrypt = require("bcrypt");
 const userSchema = new mongoose.Schema(
   {
     firstName: {
-      index: true, // This is an index field
+      index: true, 
       type: String,
       required: true,
       minLength: 4,

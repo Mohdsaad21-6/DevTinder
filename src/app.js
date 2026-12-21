@@ -37,7 +37,8 @@ initializeSocket(server);
 connectDB()
   .then(() => {
     console.log("Database connection is successfully established");
-    require("./utils/cronjob");
+        // Disabled after AWS Free Tier expiry (code retained for reference)
+    // require("./utils/cronjob");
 
     server.listen(process.env.PORT, () => {
       console.log("Server is successfully listening on port 7777");

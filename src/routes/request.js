@@ -5,7 +5,7 @@ const user = require("../models/user");
 
 const requestRouter = express.Router();
 
-const sendEmail=require("../utils/sendEmail")
+// const sendEmail=require("../utils/sendEmail")
 
 
 requestRouter.post(
@@ -55,9 +55,9 @@ requestRouter.post(
 
       const data = await connectionRequest.save();
 
-      const emailRes = await sendEmail.run(" a new friend request from"+req.user.firstName ,
-        req.user.firstName + " is " + status + " in " + toUser.firstName,);
-      console.log(emailRes);
+      // const emailRes = await sendEmail.run(" a new friend request from"+req.user.firstName ,
+      //   req.user.firstName + " is " + status + " in " + toUser.firstName,);
+      // console.log(emailRes);
 
       res.json({
         message:
@@ -96,7 +96,7 @@ requestRouter.post(
       );
 
       if (!connectionRequest) {
-        res.status(400).json({
+        return res.status(400).json({
           message: "Connection Request Not Found",
         });
       }
@@ -115,3 +115,6 @@ requestRouter.post(
 );
 
 module.exports = requestRouter;
+
+
+//contain aws

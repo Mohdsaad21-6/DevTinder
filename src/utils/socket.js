@@ -3,7 +3,7 @@ const crypto = require("crypto");
 const { Chat } = require("../models/chat");
 const ConnectioRequest = require("../models/connectionRequest");
 const getSecretRoomId = (userId, targetUserId) => {
-  crypto
+ return crypto
     .createHash("sha256")
     .update([userId, targetUserId].sort().join("_"))
     .digest("hex");

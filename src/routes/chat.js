@@ -20,7 +20,7 @@ chatRouter.get("/chat/:targetUserId", userAuth, async (req, res) => {
     const { targetUserId } = req.params;
     const loggedInUser = req.user;
 
-    const chat = await Chat.findOne({
+    let chat = await Chat.findOne({
       participants: { $all: [loggedInUser._id, targetUserId] },
     }).populate({path:"messages.senderId",
         select: " firstName lastName",

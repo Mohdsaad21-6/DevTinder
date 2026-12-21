@@ -6,7 +6,7 @@ const userAuth = async (req, res, next) => {
     const { token } = req.cookies;
 
     if (!token) {
-      return res.status(401).send("Please Login");
+      return res.status(401).send(" token is not valid");
     }
 
     const deCodedObj = await jwt.verify(token, process.env.JWT_SECRET);
