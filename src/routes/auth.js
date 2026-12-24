@@ -27,9 +27,16 @@ authRouter.post("/signup", async (req, res) => {
 
     const token=await saveUser.getJWT();
 
-    res.cookie("token",token,{
-      expires:new Date(Date.now()+3600000),
-    })
+    // res.cookie("token",token,{
+    //   expires:new Date(Date.now()+3600000),
+    // })
+    res.cookie("token", token, {
+  expires: new Date(Date.now() + 8 * 3600000),
+  httpOnly: true,
+  secure: true,       // HTTPS (Render + Vercel) ke liye zaroori
+  sameSite: "none",   // Cross-domain cookie allow karne ke liye zaroori
+});
+
 
 
     res.json({ message: "USER ADDED SUCCESSFULLY", data: saveUser });
@@ -51,10 +58,17 @@ authRouter.post("/login", async (req, res) => {
     if (isPasswordValid) {
       const token = await user.getJWT();
 
+      // res.cookie("token", token, {
+      //   expires: new Date(Date.now() + 900000),
+      //   httpOnly: true,
+      // });
       res.cookie("token", token, {
-        expires: new Date(Date.now() + 900000),
-        httpOnly: true,
-      });
+  expires: new Date(Date.now() + 8 * 3600000),
+  httpOnly: true,
+  secure: true,       // HTTPS (Render + Vercel) ke liye zaroori
+  sameSite: "none",   // Cross-domain cookie allow karne ke liye zaroori
+});
+
       res.send(user);
     } else {
       // throw new Error("Invalid credentials");
@@ -65,8 +79,17 @@ authRouter.post("/login", async (req, res) => {
   }
 });
 
+// authRouter.post("/logout", (req, res) => {
+//   res.cookie("token", null, { expires: new Date(Date.now()) });
+//   res.send("logout successfully");
+// });
 authRouter.post("/logout", (req, res) => {
-  res.cookie("token", null, { expires: new Date(Date.now()) });
+  res.cookie("token", null, {
+    expires: new Date(Date.now()),
+    httpOnly: true,
+    secure: true,
+    sameSite: "none",
+  });
   res.send("logout successfully");
 });
 
